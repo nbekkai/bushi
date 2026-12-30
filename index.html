@@ -1,0 +1,49 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bushi</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:serif;color:#e8e6ff;-webkit-tap-highlight-color:transparent;user-select:none}
+#g{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.78vh);aspect-ratio:16/9}
+#g>*{position:absolute;inset:0;width:100%;height:100%}
+[hidden]{display:none!important}
+#tap,#logo{display:flex;align-items:center;justify-content:center;background:#000;font-size:clamp(16px,4vw,32px);cursor:pointer}
+#logo img{width:70%;animation:f 7s both}@keyframes f{0%,100%{opacity:0}20%,85%{opacity:1}}
+video{background:#000}canvas,#eyes{pointer-events:none}
+.b{fill:transparent;cursor:pointer}.b:active,.b:focus-visible{fill:#c8c4ff33;outline:none}
+#eyes{opacity:0;transition:opacity .25s}#eyes.on{opacity:1}
+#msg{inset:auto 0 2% 0;height:auto;text-align:center;font-size:clamp(12px,2.5vw,22px);pointer-events:none;text-shadow:0 0 6px #000}
+#rot{position:fixed;bottom:8%;width:100%;text-align:center;font-size:14px;opacity:.7}@media(orientation:landscape){#rot{display:none}}
+</style></head><body><div id="g">
+<svg id="menu" viewBox="0 0 1344 756" hidden><image href="1000742434_1.jpg" width="1344" height="756"/>
+<g id="eyes"><g fill="#0c0a18"><ellipse cx="367.5" cy="404" rx="6.5" ry="8" transform="rotate(20 367.5 404)"/><ellipse cx="393.5" cy="417" rx="5" ry="6" transform="rotate(20 393.5 417)"/></g><g fill="#fff"><circle cx="369.5" cy="401" r="2.2"/><circle cx="395" cy="415" r="1.7"/></g></g>
+<g id="mb"></g><ellipse id="pet" class="b" cx="340" cy="385" rx="120" ry="70" tabindex="0"/></svg>
+<svg id="set" viewBox="0 0 1344 756" hidden><image href="1000742425_1.jpg" width="1344" height="756"/><g id="sb"></g></svg>
+<canvas id="rain" width="1344" height="756" hidden></canvas>
+<video id="vid" src="1000742385.mp4" playsinline preload="auto" hidden></video>
+<div id="logo" hidden><img src="1000741825.png" alt="Atmar Studios"></div>
+<div id="tap">اضغط للبدء</div><div id="msg"></div></div><div id="rot">أدر الهاتف لتكبير الشاشة</div>
+<script>
+const $=i=>document.getElementById(i);let ac,sound=true,t,et,started=false,ended=false;
+function tone(f,d,v,delay=0){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+delay;o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
+const click=()=>{tone(880,.15,.15);tone(1320,.25,.08,.05)};
+function say(x){$('msg').textContent=x;clearTimeout(t);t=setTimeout(()=>$('msg').textContent='',2000)}
+function show(id){$('menu').toggleAttribute('hidden',id!='menu');$('set').toggleAttribute('hidden',id!='set');$('rain').hidden=false}
+$('tap').onclick=()=>{if(started)return;started=true;try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+$('tap').hidden=true;$('logo').hidden=false;
+[[110,4,.25,0],[220,3,.12,.3],[330,3,.1,1],[440,3.5,.1,1.7],[659,4,.08,2.4]].forEach(a=>tone(...a));
+const v=$('vid');v.muted=true;v.play().then(()=>{v.pause();v.currentTime=0}).catch(()=>{});
+setTimeout(()=>{$('logo').hidden=true;const p=$('tap');p.textContent='Developer: n.bekkai';p.hidden=false;
+setTimeout(()=>{p.hidden=true;p.textContent='اضغط للبدء';v.hidden=false;v.currentTime=0;v.muted=false;v.play().catch(()=>end())},3000)},7000)};
+function end(){if(ended)return;ended=true;$('vid').pause();$('vid').hidden=true;show('menu')}
+$('vid').onended=$('vid').onerror=end;$('vid').onclick=end;
+function btn(p,label,cx,cy,w,fn){const r=document.createElementNS('http://www.w3.org/2000/svg','rect');Object.entries({x:cx-w/2,y:cy-22,width:w,height:44,rx:8,class:'b',tabindex:0,role:'button','aria-label':label}).forEach(a=>r.setAttribute(...a));r.onclick=()=>{click();fn()};r.onkeydown=e=>{if(e.key=='Enter')r.onclick()};$(p).append(r)}
+const soon=()=>say('قريباً');
+btn('mb','Start Game',808,395,270,()=>say('المرحلة الأولى قريباً'));
+btn('mb','Options',808,452,200,()=>show('set'));
+btn('mb','Achievements',808,497,200,soon);btn('mb','Extras',808,541,200,soon);
+btn('mb','Quit Game',808,585,200,()=>{ended=false;started=false;$('menu').setAttribute('hidden','');$('rain').hidden=true;$('tap').hidden=false});
+['Gameplay','Video & Graphics','Audio & Sound','Controls & Mapping','Accessibility','Credits'].forEach((n,i)=>btn('sb',n,672,289+i*52,340,i==2?()=>{sound=!sound;say(sound?'الصوت يعمل':'الصوت متوقف')}:i==5?()=>say('Atmar Studios - Developer: n.bekkai'):soon));
+btn('sb','Back to Menu',672,657,260,()=>show('menu'));
+$('pet').onclick=()=>{tone(700,.3,.1);tone(1050,.4,.07,.12);$('eyes').classList.add('on');clearTimeout(et);et=setTimeout(()=>$('eyes').classList.remove('on'),2500)};
+const c=$('rain').getContext('2d'),R=Array.from({length:260},()=>({x:Math.random()*1450,y:Math.random()*756,s:700+Math.random()*600}));let last=0;
+(function loop(n){const d=Math.min((n-last)/1000||0,.05);last=n;c.clearRect(0,0,1344,756);c.strokeStyle='rgba(190,195,255,.35)';c.lineWidth=1.3;c.beginPath();
+for(const p of R){p.y+=p.s*d;p.x-=p.s*d*.12;if(p.y>756){p.y=-30;p.x=Math.random()*1450}c.moveTo(p.x,p.y);c.lineTo(p.x-3,p.y+24)}c.stroke();requestAnimationFrame(loop)})(0);
+</script></body></html>
