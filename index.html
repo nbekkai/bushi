@@ -79,4 +79,4 @@ for(let i=0;i<=set.Rain;i++)D.push({x:330+rnd()*700,y:665+rnd()*85,a:0});
 for(let i=D.length-1;i>=0;i--){const s=D[i];s.a+=d*2.5;if(s.a>1){D.splice(i,1);continue}
 c.strokeStyle=c.fillStyle=`rgba(200,210,255,${.6*(1-s.a)})`;c.beginPath();c.ellipse(s.x,s.y,2+s.a*18,1+s.a*4,0,0,7);c.stroke();c.fillRect(s.x,s.y-Math.sin(s.a*3.14)*10,2,2)}}
 requestAnimationFrame(loop);
-</script></body></html>
+</script><script src="level.js"></script></body></html>
