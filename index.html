@@ -1,78 +1,82 @@
 <!doctype html><html lang="ar" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bushi</title>
 <style>
-html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:serif;color:#e8e6ff;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Georgia,serif;color:#e8e6ff;-webkit-tap-highlight-color:transparent;user-select:none}
 #g{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.78vh);aspect-ratio:16/9}
-#g>*{position:absolute;inset:0;width:100%;height:100%}
-#g>[hidden]{display:none}
-svg *{outline:none}
-.scr{display:flex;align-items:center;justify-content:center;background:#000;font-size:clamp(16px,4vw,32px)}
+#g>*{position:absolute;inset:0;width:100%;height:100%}#g>[hidden]{display:none}
+.scr{display:flex;align-items:center;justify-content:center;background:#000;font-size:4vmin}
 #logo img{width:70%;animation:f 7s both}@keyframes f{0%,100%{opacity:0}20%,85%{opacity:1}}
-canvas{pointer-events:none}.b{fill:transparent}.b:active{fill:#c8c4ff33}
-.eye,#smile{opacity:0;transition:opacity .2s}.on{opacity:1!important}
-#br{animation:br 3.2s ease-in-out infinite;transform-origin:340px 440px}
-@keyframes br{50%{transform:scale(1.012,1.035)}}
-.wag{animation:wag .35s ease-in-out 6;transform-origin:280px 420px}
-@keyframes wag{25%{transform:rotate(9deg)}75%{transform:rotate(-7deg)}}
-#br2{animation:br2 3s ease-in-out infinite;transform-origin:700px 1190px}
-@keyframes br2{50%{transform:scale(1.008,1.02)}}
-#head{transform-origin:850px 890px;transition:transform 1.4s}#head.look{transform:rotate(-6deg)}
-.dot{fill:#fff;filter:drop-shadow(0 0 8px #fff);animation:fl 3s ease-in-out infinite alternate}
-@keyframes fl{to{transform:translate(35px,-55px);opacity:.2}}
-#msg{inset:auto 0 2% 0;height:auto;text-align:center;font-size:clamp(12px,2.5vw,22px);pointer-events:none}
+#pan{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#05061af2 35%,#05061a99);font-size:min(2.6vw,4.6vh);direction:ltr}
+#pan h2{font-variant:small-caps;font-weight:400;margin:0 0 2%}#pan h2:before,#pan h2:after{content:" ❖ "}
+#pan button{background:none;border:0;border-bottom:1px solid #c8c4ff33;color:inherit;font:inherit;padding:1% 4%;min-width:55%}
 </style></head><body><div id="g">
-<svg id="menu" viewBox="0 0 1344 756" hidden><image href="1000742434_1.jpg" width="1344" height="756"/>
-<defs><clipPath id="cp"><path d="M226 425L228 385 270 360 320 355 322 323 354 335 374 372 395 374 452 379 459 389 425 411 405 436 360 443 290 439Z"/></clipPath>
-<clipPath id="tc"><path d="M226 382L268 370 288 425 236 432Z"/></clipPath></defs>
-<g id="br"><image href="1000742434_1.jpg" width="1344" height="756" clip-path="url(#cp)"/>
-<g id="tail"><image href="1000742434_1.jpg" width="1344" height="756" clip-path="url(#tc)"/></g>
-<g class="eye" id="e1"><ellipse cx="367.5" cy="404" rx="6.5" ry="8" fill="#0c0a18"/><circle cx="369.5" cy="401" r="2.2" fill="#fff"/></g>
-<g class="eye" id="e2"><ellipse cx="393.5" cy="417" rx="5" ry="6" fill="#0c0a18"/><circle cx="395" cy="415" r="1.7" fill="#fff"/></g></g>
-<ellipse id="pet" class="b" style="fill:transparent" cx="340" cy="385" rx="120" ry="70"/><g id="mb"></g></svg>
-<svg id="load" viewBox="0 0 2576 1456" hidden><image href="1000742403.jpg" width="2576" height="1456"/>
-<defs><clipPath id="bc"><path d="M345 750Q390 715 475 730L440 770Q390 790 385 860Q400 940 520 940L640 900 760 890 640 800 535 643 660 690 775 745 850 690 890 690 965 545 970 620 992 578 1022 700 1000 830 925 900 935 980 915 1040 960 1140 950 1165 910 1165 870 1090 870 1210 820 1210 760 1100 730 1165 665 1160 650 1100 580 1130 545 1185 490 1180 505 1070 560 990 540 955 390 930 345 850Z"/></clipPath>
-<clipPath id="hc"><path d="M535 643L660 690 775 745 850 690 890 690 965 545 970 620 992 578 1022 700 1000 830 955 895 860 905 790 885 755 840 640 800Z"/></clipPath></defs>
-<g id="br2"><image href="1000742403.jpg" width="2576" height="1456" clip-path="url(#bc)"/>
-<g id="head"><image href="1000742403.jpg" width="2576" height="1456" clip-path="url(#hc)"/>
-<g id="smile"><ellipse cx="937" cy="856" rx="18" ry="11" fill="#f0eff6"/><path d="M918 849Q937 870 957 847" fill="none" stroke="#3a3440" stroke-width="4" stroke-linecap="round"/></g></g></g>
-<g id="dots"></g><rect x="1610" y="1316" width="832" height="19" rx="9" fill="#0b0a10"/><rect id="bar" x="1613" y="1319" width="0" height="13" rx="6" fill="#ffe7a8"/></svg>
-<canvas id="rain" width="1344" height="756" hidden></canvas>
+<canvas id="cv" width="1344" height="756"></canvas>
 <video id="vid" src="1000742385.mp4" playsinline preload="auto" hidden></video>
 <div id="logo" class="scr"><img src="1000741825.png" alt="Atmar Studios"></div>
-<div id="dev" class="scr" hidden>Developer: n.bekkai</div><div id="msg"></div></div>
+<div id="dev" class="scr" hidden>Developer: n.bekkai</div>
+<div id="pan" hidden></div></div>
 <script>
-const $=i=>document.getElementById(i),all=['logo','dev','vid','menu','load'];
-let ac,rg,screen='logo',taps=[],timers=[],mt;
-function show(id){screen=id;all.forEach(i=>$(i).toggleAttribute('hidden',i!=id));$('rain').toggleAttribute('hidden',id!='menu');if(rg)rg.gain.value=id=='menu'?.14:0}
-function say(x){$('msg').textContent=x;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',2500)}
-function audio(){if(ac){ac.resume();return}ac=new(window.AudioContext||window.webkitAudioContext)();
-const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(Math.random()<.002?2.5:.7);
-const s=ac.createBufferSource(),h=ac.createBiquadFilter(),l=ac.createBiquadFilter();s.buffer=b;s.loop=true;h.type='highpass';h.frequency.value=500;l.type='lowpass';l.frequency.value=3500;
-rg=ac.createGain();rg.gain.value=screen=='menu'?.14:0;s.connect(h).connect(l).connect(rg).connect(ac.destination);s.start()}
-function tone(f,d=.2,v=.12){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}
-addEventListener('pointerdown',()=>{audio();const v=$('vid');if(screen=='vid'){if(v.muted)v.muted=false;else menu()}});
-try{audio();tone(220,3);tone(330,3,.08)}catch(e){}
-setTimeout(()=>{show('dev');setTimeout(()=>{show('vid');const v=$('vid');v.play().catch(()=>{v.muted=true;say('المس الشاشة لتشغيل الصوت');v.play().catch(menu)})},3000)},7000);
-function menu(){$('vid').pause();say('');show('menu')}
-$('vid').onended=$('vid').onerror=menu;
-function wake(){timers.forEach(clearTimeout);$('e1').classList.add('on');timers=[setTimeout(()=>$('e2').classList.add('on'),700),setTimeout(()=>{$('e1').classList.remove('on');$('e2').classList.remove('on')},3500)]}
-setInterval(()=>{if(screen=='menu')wake()},11000);
-$('pet').onclick=()=>{wake();tone(750);const n=Date.now();taps=taps.filter(t=>n-t<3000);taps.push(n);
-if(taps.length>=3){const t=$('tail');t.classList.remove('wag');t.getBoundingClientRect();t.classList.add('wag');taps=[]}};
-const NS='http://www.w3.org/2000/svg';
-function el(tag,at,p){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);$(p).append(e);return e}
-[['Start Game',395,start],['Options',452],['Achievements',497],['Extras',541],['Quit Game',585,()=>location.reload()]].forEach(([n,y,f])=>el('rect',{x:678,y:y-22,width:260,height:44,class:'b','aria-label':n},'mb').onclick=()=>{tone(880);f?f():say('قريباً')});
-for(let i=0;i<35;i++)el('circle',{class:'dot',cx:300+Math.random()*850,cy:550+Math.random()*550,r:3+Math.random()*6,style:`animation-delay:-${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`},'dots');
-function start(){show('load');const t0=performance.now();setTimeout(()=>$('head').classList.add('look'),1200);setTimeout(()=>$('smile').classList.add('on'),2400);
-(function f(n){const p=Math.min(Math.max(n-t0,0)/7000,1);$('bar').setAttribute('width',826*p);if(p<1)requestAnimationFrame(f);else say('المرحلة الأولى قريباً')})(t0)}
-const c=$('rain').getContext('2d'),rnd=Math.random;
-const R=Array.from({length:320},()=>({x:rnd()*1450,y:rnd()*756,s:650+rnd()*700})),S=[];let last=0;
-(function loop(n){const d=Math.min((n-last)/1000||0,.05);last=n;c.clearRect(0,0,1344,756);
-c.strokeStyle='rgba(190,200,255,.35)';c.lineWidth=1.2;c.beginPath();
-for(const p of R){p.y+=p.s*d;p.x-=p.s*d*.12;if(p.y>756){p.y=-30;p.x=rnd()*1450}c.moveTo(p.x,p.y);c.lineTo(p.x-3,p.y+22)}c.stroke();
-for(let i=0;i<3;i++){const water=rnd()<.7;S.push(water?{x:330+rnd()*700,y:665+rnd()*85,a:0,w:1}:{x:130+rnd()*330,y:250+(rnd()*20),a:0})}
-for(let i=S.length-1;i>=0;i--){const s=S[i];s.a+=d*2.5;if(s.a>1){S.splice(i,1);continue}
-c.strokeStyle=c.fillStyle=`rgba(200,210,255,${.6*(1-s.a)})`;
-if(s.w){c.beginPath();c.ellipse(s.x,s.y,2+s.a*18,1+s.a*4,0,0,7);c.stroke()}
-for(const k of[-1,0,1])c.fillRect(s.x+k*s.a*9,s.y-Math.sin(s.a*3.14)*(k?7:11),1.8,1.8)}
-requestAnimationFrame(loop)})(0);
+const $=i=>document.getElementById(i),c=$('cv').getContext('2d'),rnd=Math.random;
+const img=n=>{const i=new Image();i.src=n;return i};
+const M=img('1000742434_1.jpg'),O=img('1000742425_1.jpg'),L=img('1000742403.jpg');
+let scr='logo',ac,master,rainG,fxG,eyeAt=-9,flick=-9,taps=[],loadAt=0;
+const set={Difficulty:1,Tips:0,Rain:1,Brightness:1,Master:0,'Rain sound':0,Effects:0,'Button size':1,'Reduce motion':1,'Large text':1};
+const vals={Difficulty:['Easy','Normal','Hard'],Tips:['On','Off'],Rain:['Light','Normal','Storm'],Brightness:['Dark','Normal','Bright'],Master:['100%','50%','Off'],'Rain sound':['100%','50%','Off'],Effects:['100%','50%','Off'],'Button size':['Small','Medium','Large'],'Reduce motion':['On','Off'],'Large text':['On','Off']};
+const menus={Gameplay:['Difficulty','Tips'],'Video & Graphics':['Rain','Brightness'],'Audio & Sound':['Master','Rain sound','Effects'],'Controls & Mapping':['Button size'],Accessibility:['Reduce motion','Large text'],Credits:[]};
+const lv=k=>[1,.5,0][set[k]];
+function volumes(){if(!ac)return;master.gain.value=lv('Master');rainG.gain.value=(scr=='menu'||scr=='opt')?.15*lv('Rain sound'):0;fxG.gain.value=lv('Effects')}
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();fxG=ac.createGain();rainG=ac.createGain();master.connect(ac.destination);fxG.connect(master);
+const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(rnd()*2-1)*(rnd()<.002?2.5:.7);
+const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=1500;f.Q.value=.4;s.connect(f).connect(rainG).connect(master);s.start()}ac.resume();volumes()}
+function tone(f,d=.2){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(fxG);o.start();o.stop(t+d)}
+['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,()=>{audio();$('vid').muted=false}));
+function show(s){scr=s;['logo','dev','vid','pan'].forEach(i=>$(i).hidden=i!=s);$('cv').hidden=['logo','dev','vid'].includes(s);volumes()}
+try{audio();tone(220,3);tone(330,3)}catch(e){}
+setTimeout(()=>{show('dev');setTimeout(()=>{show('vid');const v=$('vid');v.play().catch(()=>{v.muted=true;v.play().catch(menu)})},3000)},7000);
+function menu(){$('vid').pause();show('menu')}$('vid').onended=$('vid').onerror=menu;
+function panel(name){const p=$('pan');p.hidden=false;p.innerHTML='<h2>'+name+'</h2>';
+const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{tone(880);f&&f()};p.append(b)};
+menus[name].forEach(k=>add(k+' :  ‹ '+vals[k][set[k]]+' ›',()=>{set[k]=(set[k]+1)%vals[k].length;volumes();panel(name)}));
+if(name=='Credits'){add('Atmar Studios');add('Developer: n.bekkai')}
+if(name=='Controls & Mapping'){add('Move: ◀ ▶');add('Jump: A    Attack: B')}
+p.style.fontSize=set['Large text']?'min(2.6vw,4.6vh)':'min(3.2vw,5.6vh)';add('Back',()=>p.hidden=true)}
+$('cv').onclick=e=>{const r=$('cv').getBoundingClientRect(),x=(e.clientX-r.left)*1344/r.width,y=(e.clientY-r.top)*756/r.height,t=performance.now()/1000;
+if(scr=='menu'){if(Math.hypot((x-330)/120,(y-385)/65)<1){eyeAt=t;tone(750);taps=taps.filter(a=>t-a<3);taps.push(t);if(taps.length>2){flick=t;taps=[]}}
+else if(x>680&&x<940&&y>372&&y<608){tone(880);if(y<422){show('load');loadAt=t}else if(y>429&&y<475)show('opt');else if(y>563)location.reload()}}
+else if(scr=='opt'){if(x>500&&x<845){const i=Math.round((y-289)/52);if(i>=0&&i<6){tone(880);panel(Object.keys(menus)[i])}else if(Math.abs(y-657)<30){tone(880);show('menu')}}}};
+const S=document.createElement('canvas');S.width=1344;S.height=756;
+M.onload=()=>{const s=S.getContext('2d'),P=[226,397,228,385,245,365,270,354,300,351,322,362,320,324,336,328,354,348,366,368,383,366,398,383,437,374,426,398,400,408,386,416,390,429,370,431,344,424,321,425,316,411,302,402,282,401,250,401];
+s.beginPath();for(let i=0;i<P.length;i+=2)s.lineTo(P[i],P[i+1]);s.clip();s.drawImage(M,0,0,1344,756)};
+const T=document.createElement('canvas');T.width=1344;T.height=756;
+const M2=img(M.src);M2.onload=()=>{const s=T.getContext('2d'),P=[226,395,250,399,282,400,302,401,316,410,323,425,313,427,282,417,247,413,229,407];
+s.beginPath();for(let i=0;i<P.length;i+=2)s.lineTo(P[i],P[i+1]);s.clip();s.drawImage(M2,0,0,1344,756)};
+function cat(t){c.drawImage(M,0,0,1344,756);
+const k=O.width/1344;c.drawImage(O,200*k,300*k,260*k,150*k,200,300,260,150);
+const br=set['Reduce motion']?(1-Math.cos(t*2))/2:0;
+for(let x=220;x<445;x+=2){const h=1+.07*br*Math.exp(-(((x-268)/32)**2));c.drawImage(S,x,300,2.5,135,x,425-125*h,2.5,135*h)}
+const fast=t-flick<3,amp=fast?20:7,w=t*(fast?9:2.2);
+for(let x=222;x<326;x+=2){const u=Math.max(0,(x-240)/84),dy=-amp*u*u*(1+Math.sin(w-u*2));c.drawImage(T,x,370,2.5,70,x,370+dy,2.5,70)}
+const a=(t%11<3.2)?t%11:t-eyeAt;
+if(a>0&&a<3.2){const eye=(x,y,rx,ry)=>{c.fillStyle='#0c0a18';c.beginPath();c.ellipse(x,y,rx,ry,.35,0,7);c.fill();c.fillStyle='#fff';c.fillRect(x+1,y-4,3,3)};eye(367.5,404,6.5,8);if(a>.8)eye(393.5,417,5,6)}}
+function loading(t){const a=t-loadAt,k=1344/2576,br=Math.sin(t*2.2),look=Math.min(Math.max(a-1,0),1);
+c.save();c.scale(k,756/1456);c.drawImage(L,0,0,2576,1456);
+const g=(x,y,cx,cy,r)=>Math.exp(-((x-cx)**2+(y-cy)**2)/(r*r)),n=12,q=L.width/2576;
+for(let y=528;y<1140;y+=n)for(let x=324;x<1070;x+=n){
+const edge=Math.min(1,(x-324)/60,(1070-x)/60,(y-528)/50,(1140-y)/60);
+const h=g(x,y,860,770,190),tl=g(x,y,440,760,95),b=g(x,y,700,960,160);
+const dx=edge*(h*look*(y-890)*-.09+tl*Math.sin(t*2.5)*28),dy=edge*(h*look*(x-850)*-.09-b*br*9-h*br*5);
+c.drawImage(L,(x-dx)*q,(y-dy)*q,n*q,n*q,x,y,n+1,n+1)}
+if(a>2.3){const hx=-look*(856-890)*.09,hy=-look*(937-850)*.09-br*3;c.save();c.translate(hx,hy);c.fillStyle='#f0eff6';c.beginPath();c.ellipse(937,856,18,11,0,0,7);c.fill();c.strokeStyle='#3a3440';c.lineWidth=4;c.beginPath();c.moveTo(918,849);c.quadraticCurveTo(937,870,957,847);c.stroke();c.restore()}
+c.fillStyle='#fff';for(let i=0;i<30;i++){c.globalAlpha=.4+.4*Math.sin(t*2+i);c.beginPath();c.arc(300+(i*137)%850+Math.sin(t+i)*30,550+(i*89)%550+Math.cos(t*.8+i)*30,3+i%4,0,7);c.fill()}
+c.globalAlpha=1;c.fillStyle='#0b0a10';c.fillRect(1608,1315,836,21);c.fillStyle='#ffe7a8';c.fillRect(1613,1319,826*Math.min(a/7,1),13);
+if(a>7&&set.Tips==0){c.font='40px Georgia';c.textAlign='center';c.fillText('المرحلة الأولى قريباً',2025,1400)}c.restore()}
+const R=Array.from({length:550},()=>({x:rnd()*1450,y:rnd()*756,s:650+rnd()*700})),D=[];let last=0;
+function loop(n){const t=n/1000,d=Math.min(t-last,.05);last=t;requestAnimationFrame(loop);
+c.filter=['brightness(.75)','none','brightness(1.25)'][set.Brightness];
+if(scr=='load')return loading(t);if(scr=='menu')cat(t);else if(scr=='opt')c.drawImage(O,0,0,1344,756);else return;
+const count=[150,300,550][set.Rain];c.strokeStyle='rgba(190,200,255,.35)';c.lineWidth=1.2;c.beginPath();
+for(let i=0;i<count;i++){const p=R[i];p.y+=p.s*d;p.x-=p.s*d*.12;if(p.y>756){p.y=-30;p.x=rnd()*1450}c.moveTo(p.x,p.y);c.lineTo(p.x-3,p.y+22)}c.stroke();
+for(let i=0;i<=set.Rain;i++)D.push({x:330+rnd()*700,y:665+rnd()*85,a:0});
+for(let i=D.length-1;i>=0;i--){const s=D[i];s.a+=d*2.5;if(s.a>1){D.splice(i,1);continue}
+c.strokeStyle=c.fillStyle=`rgba(200,210,255,${.6*(1-s.a)})`;c.beginPath();c.ellipse(s.x,s.y,2+s.a*18,1+s.a*4,0,0,7);c.stroke();c.fillRect(s.x,s.y-Math.sin(s.a*3.14)*10,2,2)}}
+requestAnimationFrame(loop);
 </script></body></html>
