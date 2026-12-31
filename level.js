@@ -67,6 +67,19 @@ function sway(t,x,y,w,h){const k=M2.width/1344;for(let r=0;r<h;r+=2){const d=Mat
 function outside(t){sway(t,390,285,290,80);sway(t,60,325,120,50);sway(t,0,430,200,55);
 for(const[x,y,h]of[[545,420,190],[672,385,120],[628,540,130],[215,610,100]])for(let i=0;i<3;i++){const a=(t*.7+i/3+x*.01)%1;x2.fillStyle=`rgba(190,220,255,${.85*(1-a)})`;x2.beginPath();x2.ellipse(x,y+a*a*h,1.6,3+a*5,0,0,7);x2.fill()}
 x2.strokeStyle='rgba(170,190,220,.13)';x2.lineWidth=1.5;x2.beginPath();for(let i=0;i<18;i++){const x=(t*380+i*173)%1600-200,y=(i*103)%756;x2.moveTo(x,y);x2.quadraticCurveTo(x+50,y+Math.sin(t*2+i)*10,x+110,y)}x2.stroke()}
+function glow(x,y,r,c,a){const g=x2.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);x2.fillStyle=g;x2.fillRect(x-r,y-r,r*2,r*2)}
+function atmosphere(t){const high=set.Rain>0;x2.save();
+if(!map&&high){for(let r=0;r<90;r+=3){x2.globalAlpha=.28*(1-r/90);x2.drawImage(cv,0,(662-r)*K,600*K,3*K,Math.sin(t*3+r*.3)*(1+r*.05),664+r,600,3.5)}x2.globalAlpha=1}
+x2.globalCompositeOperation='screen';
+if(!map){const f=.22+.03*Math.sin(t*9)+.02*Math.sin(t*23);glow(531+lamp.a*20,310,210,'255,170,80',f);glow(531,664,90,'255,160,70',f*.7);
+for(const[x,y]of[[92,372],[908,425],[1215,532],[1262,268],[903,128]])glow(x,y,65,'90,140,255',.22+.07*Math.sin(t*2+x));
+for(const[x,w]of[[1025,70],[1085,35]]){const g=x2.createLinearGradient(0,40,0,460);g.addColorStop(0,`rgba(170,195,255,${.13+.03*Math.sin(t*.8+x)})`);g.addColorStop(1,'rgba(170,195,255,0)');x2.fillStyle=g;x2.beginPath();x2.moveTo(x-25,40);x2.lineTo(x+25,40);x2.lineTo(x-60+w,460);x2.lineTo(x-60-w,460);x2.fill()}}
+else for(const[x,y]of[[118,365],[120,470],[303,328]])glow(x,y,75,'100,160,255',.25+.08*Math.sin(t*2+x));
+glow(p.x,p.y-35,95,'190,200,255',.13);
+for(let i=0;i<(high?60:20);i++){const x=(i*233+t*(6+i%7*3))%1344,y=(i*97+Math.sin(t*.5+i)*30+t*(i%3*4))%756;x2.fillStyle=`rgba(200,215,255,${.12+.2*Math.abs(Math.sin(t+i))})`;x2.fillRect(x,y,1.6,1.6)}
+x2.globalCompositeOperation='source-over';
+for(let i=0;i<9;i++){const x=(i*190+t*(9+i%3*6))%1700-180,y=(map?600:665)+i%3*35;x2.save();x2.translate(x,y);x2.scale(3,.6);glow(0,0,75,'130,150,190',.11);x2.restore()}
+const v=x2.createRadialGradient(672,378,330,672,378,800);v.addColorStop(0,'rgba(0,0,10,0)');v.addColorStop(1,'rgba(0,0,10,.6)');x2.fillStyle=v;x2.fillRect(0,0,1344,756);x2.restore()}
 function draw(t){x2.save();x2.scale(K,K);
 if(abyss){const a=now-abyss;x2.fillStyle='#02030a';x2.fillRect(0,0,1344,756);
 if(a<1){x2.globalAlpha=1-a;x2.drawImage(M2,0,0,1344,756)}x2.globalAlpha=1;for(let i=0;i<26;i++){const r=110+(i*47)%150,x=(i*263)%1500-80+Math.sin(t*.7+i)*30,y=900-(t*(130+i%5*70)+i*137)%1150;
@@ -82,6 +95,7 @@ else outside(t);
 for(const r of rats){const dead=r.hp<=0,f=dead?DEAD:now<r.hit?HIT:r.hop?[380,112,90,52]:walk[Math.floor(r.ph||0)%4];
 x2.fillStyle='rgba(0,0,0,.4)';x2.beginPath();x2.ellipse(r.x,r.y+1,22,4,0,0,7);x2.fill();
 const br=!dead&&Math.abs(r.v||0)<8?Math.sin(t*14+r.a)*.05:0;sprite(RAT,f,r.x,r.y+3+(dead?0:r.hop||0),f[2]*.7,f[3]*.7*(1+br),r.dir)}
+if(p.ground){x2.fillStyle='rgba(0,0,0,.45)';x2.beginPath();x2.ellipse(p.x,p.y+1,45,6,0,0,7);x2.fill()}
 x2.globalAlpha=now<p.safe&&Math.floor(t*12)%2?.35:1;
 const loopN=Math.floor(p.walk||0)%12;
 if(p.act=='claw')anim('claw',Math.min(7,Math.floor((1-(p.t-now)/.35)*8)));
@@ -93,7 +107,7 @@ else if(p.moving)anim(p.run?'run':'walk',loopN);
 else if(now-(p.still||now)>6)anim('land',6+Math.floor(t)%2);
 else anim('jump',6+[0,1,2,3,2,1][Math.floor(t*4)%6]);
 x2.globalAlpha=1;
-for(const g of gems)gem(g.x,g.y,11);x2.restore();
+atmosphere(t);for(const g of gems)gem(g.x,g.y,11);x2.restore();
 x2.drawImage(HUD,0,0,W,H);
 for(const[x,y]of keys.values()){const l=Math.hypot(x-311,y-1060)||1,m=Math.min(l,120)/l;x2.fillStyle='rgba(205,190,255,.65)';x2.beginPath();x2.arc(311+(x-311)*m,1060+(y-1060)*m,62,0,7);x2.fill()}
 for(let i=p.hp;i<4;i++){x2.fillStyle='rgba(10,8,25,.85)';x2.beginPath();x2.arc(376+i*90,142,42,0,7);x2.fill()}
